@@ -1,0 +1,78 @@
+{
+ "common_forest_ha": 157312,
+ "rf_vs_dlr": {
+  "precision": 0.57,
+  "recall": 0.914,
+  "f1": 0.702,
+  "accuracy": 0.802,
+  "pred_loss_ha": 64542,
+  "ref_loss_ha": 40283
+ },
+ "hansen_vs_dlr": {
+  "precision": 0.624,
+  "recall": 0.894,
+  "f1": 0.735,
+  "accuracy": 0.835,
+  "pred_loss_ha": 57767,
+  "ref_loss_ha": 40283
+ },
+ "rf_vs_hansen": {
+  "precision": 0.809,
+  "recall": 0.904,
+  "f1": 0.854,
+  "accuracy": 0.887,
+  "pred_loss_ha": 64542,
+  "ref_loss_ha": 57767
+ },
+ "rf_vs_dlr_by_forest_type": {
+  "broadleaf": {
+   "precision": 0.42,
+   "recall": 0.664,
+   "f1": 0.514,
+   "accuracy": 0.937,
+   "pred_loss_ha": 4700,
+   "ref_loss_ha": 2970
+  },
+  "coniferous": {
+   "precision": 0.587,
+   "recall": 0.939,
+   "f1": 0.723,
+   "accuracy": 0.709,
+   "pred_loss_ha": 57973,
+   "ref_loss_ha": 36260
+  },
+  "mixed": {
+   "precision": 0.471,
+   "recall": 0.725,
+   "f1": 0.571,
+   "accuracy": 0.841,
+   "pred_loss_ha": 899,
+   "ref_loss_ha": 583
+  },
+  "other": {
+   "precision": 0.386,
+   "recall": 0.798,
+   "f1": 0.52,
+   "accuracy": 0.838,
+   "pred_loss_ha": 971,
+   "ref_loss_ha": 469
+  }
+ },
+ "dlr_loss_by_year_ha": {
+  "2018": 6954,
+  "2019": 11065,
+  "2020": 17570,
+  "2021": 4693
+ },
+ "dlr_loss_jan_2018_ha": 225,
+ "rf_false_pos_vs_dlr_hansen_says_loss": 0.641,
+ "rf_false_neg_vs_dlr_hansen_says_loss": 0.445,
+ "rf_false_pos_vs_dlr_by_hansen_year": {
+  "hansen_2018_2020": 0.219,
+  "hansen_2021": 0.422,
+  "hansen_2022_or_later": 0.177,
+  "no_hansen_loss": 0.182
+ },
+ "rf_false_pos_vs_dlr_ha": 27724,
+ "rf_false_neg_vs_dlr_ha": 3464
+}

@@ -1,0 +1,8 @@
+{
+ "f1_rf_minus_threshold": 0.026,
+ "ci95": [
+  0.016,
+  0.036
+ ],
+ "share_of_resamples_rf_not_better": 0.0
+}

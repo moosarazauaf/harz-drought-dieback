@@ -1,0 +1,41 @@
+{
+ "grid": {
+  "crs": "EPSG:3035",
+  "crs_transform": [
+   20,
+   0,
+   4338180.0,
+   0,
+   -20,
+   3205300.0
+  ],
+  "dimensions": "3823x2267"
+ },
+ "pixel_ha": 0.04,
+ "forest_ha": 169100,
+ "rf_decline_ha": 66950,
+ "hansen_loss_ha": 58646,
+ "forest_without_rf_value_ha": 0,
+ "by_forest_type_ha": {
+  "broadleaf": {
+   "forest": 61629,
+   "rf_decline": 4932,
+   "hansen_loss": 3943
+  },
+  "coniferous": {
+   "forest": 91672,
+   "rf_decline": 58661,
+   "hansen_loss": 52819
+  },
+  "mixed": {
+   "forest": 4233,
+   "rf_decline": 940,
+   "hansen_loss": 799
+  },
+  "other": {
+   "forest": 11567,
+   "rf_decline": 2418,
+   "hansen_loss": 1086
+  }
+ }
+}

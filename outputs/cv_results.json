@@ -1,0 +1,88 @@
+{
+ "n_points": 5400,
+ "n_blocks": 140,
+ "folds": 5,
+ "block_km": 5.0,
+ "trees": 300,
+ "rf": {
+  "precision": 0.891,
+  "recall": 0.856,
+  "f1": 0.873,
+  "accuracy": 0.876,
+  "balanced_accuracy": 0.876,
+  "n": 5400,
+  "f1_95ci": [
+   0.844,
+   0.899
+  ],
+  "recall_95ci": [
+   0.811,
+   0.897
+  ],
+  "precision_95ci": [
+   0.868,
+   0.909
+  ]
+ },
+ "ndmi_threshold": {
+  "precision": 0.868,
+  "recall": 0.828,
+  "f1": 0.848,
+  "accuracy": 0.851,
+  "balanced_accuracy": 0.851,
+  "n": 5400,
+  "f1_95ci": [
+   0.813,
+   0.877
+  ],
+  "recall_95ci": [
+   0.77,
+   0.878
+  ],
+  "precision_95ci": [
+   0.841,
+   0.89
+  ],
+  "thresholds_by_fold": [
+   -0.09,
+   -0.093,
+   -0.104,
+   -0.104,
+   -0.084
+  ]
+ },
+ "rf_by_forest_type": {
+  "broadleaf": {
+   "precision": 0.667,
+   "recall": 0.626,
+   "f1": 0.646,
+   "accuracy": 0.922,
+   "balanced_accuracy": 0.793,
+   "n": 1734
+  },
+  "coniferous": {
+   "precision": 0.933,
+   "recall": 0.881,
+   "f1": 0.906,
+   "accuracy": 0.861,
+   "balanced_accuracy": 0.837,
+   "n": 3090
+  },
+  "mixed": {
+   "precision": 0.672,
+   "recall": 0.796,
+   "f1": 0.729,
+   "accuracy": 0.816,
+   "balanced_accuracy": 0.811,
+   "n": 158
+  },
+  "other": {
+   "precision": 0.543,
+   "recall": 0.741,
+   "f1": 0.627,
+   "accuracy": 0.821,
+   "balanced_accuracy": 0.791,
+   "n": 418
+  }
+ }
+}
