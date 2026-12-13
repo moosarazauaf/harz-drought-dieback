@@ -1,4 +1,4 @@
-# Drought dieback in the Harz, 2018 to 2021: Sentinel-2, Random Forest, and two references that disagree
+# Drought dieback in the Harz, 2017 vs 2021 (droughts of 2018 to 2020): Sentinel-2, Random Forest, and two references that disagree
 
 The droughts of 2018, 2019 and 2020, and the bark beetles that followed them, killed spruce forest across central Germany on a scale not seen in living memory. The Harz was among the worst hit. Its Bode catchment is also one of the UFZ's TERENO observatories. This study maps canopy decline there from Sentinel-2 by comparing the summer before the droughts (2017) with the summer after them (2021). It trains a Random Forest on NDVI, NDMI and two red-edge indices and checks the map two ways: against the labels it learned from (Hansen Global Forest Change), and against an independent German map (DLR, Thonfeld et al. 2022).
 
@@ -9,7 +9,7 @@ The droughts of 2018, 2019 and 2020, and the bark beetles that followed them, ki
 - **One index nearly does the same job.** A single NDMI-change threshold reaches F1 = 0.848. The Random Forest is better by 0.026 (0.016 to 0.036, paired over the same blocks), a real but small gain for 14 features and 300 trees.
 - **Against the independent DLR map, agreement drops to F1 = 0.70.** The map finds 91 % of what DLR calls loss but maps 60 % more loss than DLR. Hansen, scored the same way, reaches 0.74. The model is about as good as its training data, and the training data disagree with the other reference.
 - **Most of the disagreement has a cause.** Of the 27,724 ha where this map says loss and DLR does not, 42 % are Hansen loss in 2021, mostly after DLR's April 2021 end. 18 % are forest that Hansen records as lost only in 2022 or later, already failing in summer 2021. 22 % are Hansen loss in 2018 to 2020. Only 18 % (about 5,000 ha) have no support in either reference; those are this map's likely errors.
-- **It fails in broadleaf forest.** Against DLR, F1 is 0.72 in coniferous forest but 0.51 in broadleaf, where drought shows as thinning crowns and early leaf fall rather than dead stands.
+- **It fails in broadleaf forest.** Against DLR, F1 is 0.72 in coniferous forest but 0.51 in broadleaf. A likely reason: in beech and oak, drought shows as thinning crowns, early leaf fall and scattered dead trees rather than whole dead stands, and both this map and the loss maps it is checked against are built to detect dead or cleared stands, so partial thinning falls between the classes.
 
 ## Study area and data
 
@@ -29,7 +29,7 @@ The box is 10.25 to 11.35 E, 51.55 to 51.95 N: the Harz in Lower Saxony, Saxony-
 1. **Composites.** Median of Cloud Score+-masked Sentinel-2 pixels for June to September 2017 (before) and 2021 (after).
 2. **Features (14).** NDVI, NDMI (B8, B11), red-edge NDRE (B8A, B5) and red-edge chlorophyll index CIre (B7/B5 - 1), each before, after and as a change, plus elevation and slope.
 3. **Labels.** Canopy decline = Hansen loss in 2018 to 2021; stable = no Hansen loss at all through 2025. Forest lost only in 2022 or later is left out of training, because it may already have been dying in 2021. 5,400 points, 2,700 per class, spread over six tiles.
-4. **Validation.** Points are grouped into 5 km blocks (140 blocks) and the blocks dealt into 5 folds, so no test point has a training neighbour in its block. The model is Earth Engine's Random Forest (300 trees), the same one that draws the map. Intervals come from 2,000 bootstrap resamples of blocks.
+4. **Validation.** Points are grouped into 5 km blocks (140 blocks) and the blocks dealt into 5 folds, so no test point has a training neighbour in its block. The model is Earth Engine's Random Forest, the same one that draws the map: 300 trees, the square root of the 14 features tried per split, minimum leaf size 1, bag fraction 0.5, no depth limit, seed 42 (all but the tree count and seed are Earth Engine defaults). Intervals come from 2,000 bootstrap resamples of blocks.
 5. **Baseline.** One NDMI-change threshold, chosen on the training folds by F1 (between -0.104 and -0.084 in the five folds).
 6. **Map.** The Random Forest trained on all points classifies every forest pixel on a 20 m grid in EPSG:3035, the DLR map's projection.
 7. **Independent check.** The DLR map is resampled by nearest neighbour onto a 10 m grid nested in the 20 m grid (its own grid is offset by a fraction of a pixel, so no DLR pixel moves more than 5 m). A 20 m pixel is DLR loss when at least 2 of its 4 DLR pixels are. All maps are compared on forest that both masks share (157,312 ha).
